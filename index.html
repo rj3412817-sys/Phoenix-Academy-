@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix Academy</title>
+<meta name="description" content="Sample website for Phoenix Academy, a tuition academy in Karachi for Class 1 to 12, open 3 to 5 pm. Shows classes, three teachers, fees, an English add-on class and an enrolment form. Looks like a modern coaching centre landing page in deep navy and ember orange.">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: single column landing page; navy hero with ember accent, light content bands, one fee band in dark. */
+:root{
+  --bg:#F5F6FA; --surface:#FFFFFF; --ink:#14172B; --muted:#5B6078; --line:#DDE0EC;
+  --ember:#E4491C; --ember-ink:#FFFFFF; --gold:#F2A81D; --band:#14172B; --band-ink:#F5F6FA; --band-muted:#A9AEC6;
+  --hero:#14172B; --hero-ink:#F5F6FA;
+  --font-display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1020; --surface:#171A30; --ink:#F0F1F8; --muted:#9EA3BD; --line:#2A2E4A;
+    --ember:#FF6B3D; --ember-ink:#14172B; --gold:#F5B73D; --band:#171A30; --band-ink:#F0F1F8; --band-muted:#9EA3BD;
+    --hero:#171A30; --hero-ink:#F0F1F8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1020; --surface:#171A30; --ink:#F0F1F8; --muted:#9EA3BD; --line:#2A2E4A;
+  --ember:#FF6B3D; --ember-ink:#14172B; --gold:#F5B73D; --band:#171A30; --band-ink:#F0F1F8; --band-muted:#9EA3BD;
+  --hero:#171A30; --hero-ink:#F0F1F8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ember)}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800;margin-top:8px}
+.lead{color:var(--muted);max-width:60ch;margin-top:12px}
+
+/* header */
+.top{background:var(--hero);color:var(--hero-ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.2rem}
+.brand svg{width:34px;height:34px;flex:none}
+.nav{display:flex;gap:18px;font-size:.92rem;font-weight:500}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline}
+@media (max-width:640px){.nav a:not(.cta-link){display:none}}
+.cta-link{background:var(--ember);color:var(--ember-ink);padding:8px 14px;border-radius:6px;font-weight:700;opacity:1!important}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);padding-block:40px 64px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.2rem,8vw,3.8rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{margin-top:16px;color:var(--band-muted);max-width:46ch;font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid transparent;font-family:var(--font-body);font-size:1rem;cursor:pointer}
+.btn.primary{background:var(--ember);color:var(--ember-ink)}
+.btn.ghost{border-color:#5B6078;color:var(--hero-ink);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{border:1px solid #2F3455;border-radius:10px;padding:16px;background:rgba(255,255,255,.04)}
+.fact b{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+.fact span{font-size:.85rem;color:var(--band-muted)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.card h3{font-size:1.25rem;font-weight:800}
+.card .grade{font-size:.8rem;font-weight:700;color:var(--ember);letter-spacing:.06em;text-transform:uppercase}
+.card ul{margin:12px 0 0;padding-left:1.1em;color:var(--muted)}
+.card li+li{margin-top:4px}
+.card p.fee{margin-top:14px;font-weight:700}
+
+/* teachers */
+.teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:28px}
+.teacher{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--hero);color:var(--gold);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem;margin-bottom:14px}
+.teacher h3{font-size:1.2rem;font-weight:800}
+.teacher p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.medal{display:inline-block;margin-top:10px;background:var(--gold);color:#14172B;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:28px}
+.why h3{font-size:1.1rem;font-weight:800}
+.why p{color:var(--muted);margin-top:6px;font-size:.95rem}
+.why .dot{width:12px;height:12px;border-radius:50%;background:var(--ember);margin-bottom:12px}
+.why > div:nth-child(2n) .dot{background:var(--gold)}
+
+/* timetable */
+.scroll{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+td{font-variant-numeric:tabular-nums}
+
+/* fees */
+.fees{background:var(--band);color:var(--band-ink)}
+.fees .lead{color:var(--band-muted)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:28px}
+.plan{border:1px solid #2F3455;border-radius:10px;padding:24px;min-width:0}
+.plan.pick{border-color:var(--gold);border-width:2px}
+.plan h3{font-size:1.1rem;font-weight:800}
+.price{font-family:var(--font-display);font-size:2.1rem;font-weight:800;margin-top:10px;color:var(--gold);font-variant-numeric:tabular-nums}
+.price small{font-size:.9rem;color:var(--band-muted);font-weight:500;font-family:var(--font-body)}
+.plan ul{margin:14px 0 0;padding-left:1.1em;color:var(--band-muted)}
+.note{margin-top:16px;font-size:.85rem;color:var(--band-muted)}
+
+/* enrol */
+.enrol{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:760px){.enrol{grid-template-columns:1fr}}
+form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+label{font-size:.85rem;font-weight:700;display:block;margin-bottom:4px}
+input[type=text],input[type=tel],select{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:18px;height:18px;accent-color:var(--ember)}
+.check label{margin:0;font-weight:500;font-size:.95rem}
+.contact{margin-top:22px;display:grid;gap:8px;color:var(--muted)}
+.contact b{color:var(--ink)}
+#msg{font-weight:700;color:var(--ember);min-height:1.5em}
+
+footer{background:var(--hero);color:var(--band-muted);padding-block:28px;font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Phoenix Academy home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 6-1-6 0-12 2-16z" fill="#E4491C"/><path d="M20 20c1 3 4 4 4 8a4 4 0 0 1-8 0c0-3 3-5 4-8z" fill="#F2A81D"/></svg>
+      Phoenix Academy
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#classes">Classes</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#fees">Fees</a>
+      <a class="cta-link" href="#enrol">Enrol now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Tuition for Class 1 to 12</p>
+        <h1>Rise with the <em>right</em> teacher.</h1>
+        <p class="sub">Study with experienced teachers every day from 3 pm to 5 pm. Class 1 to Class 12, in Gulshan-e-Iqbal, Karachi. Add an English class for stronger speaking and writing.</p>
+        <div class="btns">
+          <a class="btn primary" href="#enrol">Book a free trial class</a>
+          <a class="btn ghost" href="#fees">See fees</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="Academy at a glance">
+        <div class="fact"><b>Class 1 to 12</b><span>all levels under one roof</span></div>
+        <div class="fact"><b>3 to 5 pm</b><span>daily study time</span></div>
+        <div class="fact"><b>3 teachers</b><span>including a gold medalist</span></div>
+        <div class="fact"><b>From Rs 1,500</b><span>per month</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="classes">
+    <div class="wrap">
+      <p class="eyebrow">Classes</p>
+      <h2>A class for every student</h2>
+      <p class="lead">Choose your level. Fees are monthly and the same for every subject in that level.</p>
+      <div class="grid">
+        <article class="card">
+          <p class="grade">Class 1 to 5</p>
+          <h3>Primary</h3>
+          <ul><li>Urdu, English, Maths</li><li>Science and General Knowledge</li><li>Daily homework check</li></ul>
+          <p class="fee">Rs 1,500 / month</p>
+        </article>
+        <article class="card">
+          <p class="grade">Class 6 to 8</p>
+          <h3>Middle</h3>
+          <ul><li>Maths, Science, English</li><li>Urdu and Islamiyat</li><li>Test preparation</li></ul>
+          <p class="fee">Rs 2,000 / month</p>
+        </article>
+        <article class="card">
+          <p class="grade">Class 9 to 12</p>
+          <h3>Secondary and Intermediate</h3>
+          <ul><li>Physics, Chemistry, Biology, Maths</li><li>Computer Science</li><li>Board paper practice</li></ul>
+          <p class="fee">Rs 3,000 / month</p>
+        </article>
+        <article class="card">
+          <p class="grade">Add-on, any class</p>
+          <h3>English class</h3>
+          <ul><li>Speaking and conversation</li><li>Writing and grammar</li><li>Add it to any level above</li></ul>
+          <p class="fee">Rs 5,000</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="teachers" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow">Our teachers</p>
+      <h2>Learn from people who know the subject</h2>
+      <div class="teachers">
+        <div class="teacher"><div class="avatar" aria-hidden="true">M</div><h3>Sir Mukesh</h3><p>Teacher at Phoenix Academy</p></div>
+        <div class="teacher"><div class="avatar" aria-hidden="true">A</div><h3>Sir Anil</h3><p>Teacher at Phoenix Academy</p></div>
+        <div class="teacher"><div class="avatar" aria-hidden="true">Z</div><h3>Sir Zaman</h3><p>Teacher at Phoenix Academy</p><span class="medal">Gold medalist</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Why Phoenix</p>
+      <h2>Simple, steady and affordable</h2>
+      <div class="why">
+        <div><div class="dot"></div><h3>Daily 2-hour study</h3><p>Every day from 3 pm to 5 pm, so students build a routine.</p></div>
+        <div><div class="dot"></div><h3>Gold medalist teacher</h3><p>Sir Zaman is a gold medalist who teaches alongside Sir Mukesh and Sir Anil.</p></div>
+        <div><div class="dot"></div><h3>Fair fees</h3><p>From Rs 1,500 a month. No admission surprises.</p></div>
+        <div><div class="dot"></div><h3>English add-on</h3><p>Add an English class to any level to improve confidence in the language.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timetable" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <p class="eyebrow">Timings</p>
+      <h2>Study time: 3 pm to 5 pm</h2>
+      <p class="lead">One time for every level, so brothers and sisters can come together.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Level</th><th>Time</th><th>Monthly fee</th></tr></thead>
+          <tbody>
+            <tr><td>Class 1 to 5</td><td>3:00 to 5:00 pm</td><td>Rs 1,500</td></tr>
+            <tr><td>Class 6 to 8</td><td>3:00 to 5:00 pm</td><td>Rs 2,000</td></tr>
+            <tr><td>Class 9 to 12</td><td>3:00 to 5:00 pm</td><td>Rs 3,000</td></tr>
+            <tr><td>English class (add-on)</td><td>Ask at the academy</td><td>Rs 5,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees" class="fees">
+    <div class="wrap">
+      <p class="eyebrow">Fees</p>
+      <h2>Clear fees for every class</h2>
+      <p class="lead">Pick your level. Add the English class if you want extra language practice.</p>
+      <div class="plans">
+        <div class="plan"><h3>Class 1 to 5</h3><div class="price">Rs 1,500 <small>/ month</small></div><ul><li>Daily 3 to 5 pm</li></ul></div>
+        <div class="plan"><h3>Class 6 to 8</h3><div class="price">Rs 2,000 <small>/ month</small></div><ul><li>Daily 3 to 5 pm</li></ul></div>
+        <div class="plan pick"><h3>Class 9 to 12</h3><div class="price">Rs 3,000 <small>/ month</small></div><ul><li>Daily 3 to 5 pm</li></ul></div>
+        <div class="plan"><h3>English class</h3><div class="price">Rs 5,000</div><ul><li>Add to any level</li></ul></div>
+      </div>
+      <p class="note">Sample site for demonstration. Final rates are set by the academy.</p>
+    </div>
+  </section>
+
+  <section id="enrol">
+    <div class="wrap enrol">
+      <div>
+        <p class="eyebrow">Enrol</p>
+        <h2>Book a free trial class</h2>
+        <p class="lead">Fill the form and we will call you within one day to fix a time.</p>
+        <div class="contact">
+          <p><b>Address:</b> Block 13-D, Gulshan-e-Iqbal, Karachi</p>
+          <p><b>Phone / WhatsApp:</b> 0300 1234567</p>
+          <p><b>Study time:</b> 3:00 to 5:00 pm</p>
+        </div>
+      </div>
+      <form id="enrol-form" novalidate>
+        <div><label for="sname">Student name</label><input id="sname" name="sname" type="text" autocomplete="name" required></div>
+        <div><label for="level">Class</label>
+          <select id="level" name="level">
+            <option>Class 1 to 5</option><option>Class 6 to 8</option><option>Class 9 to 12</option>
+          </select></div>
+        <div class="check"><input id="eng" name="eng" type="checkbox"><label for="eng">Add English class</label></div>
+        <div><label for="phone">Parent phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required></div>
+        <button class="btn primary" type="submit">Request trial class</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Phoenix Academy, Gulshan-e-Iqbal, Karachi</span>
+    <span>Sample website. Address and phone are placeholders.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('enrol-form'),m=document.getElementById('msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('sname').value.trim(),p=document.getElementById('phone').value.trim();
+    if(!n||!p){m.textContent='Please enter the student name and a phone number.';return;}
+    m.textContent='Thank you, '+n+'. This is a demo form, so nothing was sent.';
+    f.reset();
+  });
+})();
+</script>
+
+</body>
+</html>
